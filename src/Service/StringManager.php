@@ -12,7 +12,7 @@ class StringManager
     private const END_SEPARATOR = "}}";
 
     /**
-     * @param array<string, string|list<string>> $substitutionArray
+     * @param array<string, scalar|list<string>> $substitutionArray
      */
     public function substituteValues(array $substitutionArray, string $string): string
     {
@@ -38,9 +38,15 @@ class StringManager
             throw new RuntimeException("Key not found");
         }
 
+        $value = $substitutionArray[$key];
+
+        if (is_int($value) || is_float($value) || is_bool($value)) {
+            $value = json_encode($value, JSON_THROW_ON_ERROR);
+        }
+
         $newString = substr_replace(
             $string,
-            $substitutionArray[$key],
+            $value,
             $start,
             $end - $start + strlen(self::END_SEPARATOR)
         );
