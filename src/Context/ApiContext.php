@@ -48,7 +48,7 @@ class ApiContext implements Context
     protected array $requestParams = [];
 
     /**
-     * @var array<string, string|list<string>> $savedValues
+     * @var array<string, scalar|list<string>> $savedValues
      */
     protected array $savedValues = [];
 

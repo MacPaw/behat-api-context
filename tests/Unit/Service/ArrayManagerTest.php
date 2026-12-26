@@ -73,6 +73,24 @@ class ArrayManagerTest extends TestCase
                 self::INITIAL_STRING => '{{paramKey}}{{headerKey}}',
                 self::RESULT_STRING => 'paramValueheaderValue'
             ],
+            [
+                self::SUBSTITUTION_VALUES => [
+                    'userId' => 42,
+                    'price' => 9.5,
+                    'active' => true
+                ],
+                self::INITIAL_STRING => '{"userId": {{userId}}, "price": {{price}}, "active": {{active}}}',
+                self::RESULT_STRING => '{"userId": 42, "price": 9.5, "active": true}'
+            ],
+            [
+                self::SUBSTITUTION_VALUES => [
+                    'disabled' => false,
+                    'count' => 0,
+                    'empty' => ''
+                ],
+                self::INITIAL_STRING => '{"disabled": {{disabled}}, "count": {{count}}, "empty": "{{empty}}"}',
+                self::RESULT_STRING => '{"disabled": false, "count": 0, "empty": ""}'
+            ],
         ];
     }
 
